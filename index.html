@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0f1115">
+  <title>Chat</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Entrada -->
+  <main id="entrada" class="entrada">
+    <form id="form-entrar" class="tarjeta" autocomplete="off">
+      <h1>Chat</h1>
+      <p class="sub">Escriban el mismo código para entrar a la misma sala.</p>
+      <label>Tu nombre
+        <input id="in-nombre" maxlength="40" required>
+      </label>
+      <label>Código de la sala
+        <input id="in-codigo" type="password" minlength="6" required
+               placeholder="mínimo 6 caracteres">
+      </label>
+      <button type="submit">Entrar</button>
+      <p id="aviso-config" class="error" hidden>
+        Falta poner la URL y la llave de Supabase en <code>config.js</code>.
+      </p>
+    </form>
+  </main>
+
+  <!-- Chat -->
+  <section id="chat" class="chat" hidden>
+    <header class="barra">
+      <div>
+        <strong id="titulo-sala">Sala</strong>
+        <span id="estado" class="estado">conectando…</span>
+      </div>
+      <div class="acciones">
+        <button id="btn-vaciar" class="icono" title="Borrar todo el chat">🗑</button>
+        <button id="btn-salir" class="icono" title="Salir">⎋</button>
+      </div>
+    </header>
+
+    <ol id="lista" class="lista" aria-live="polite"></ol>
+
+    <form id="form-enviar" class="redactar">
+      <label class="icono adjuntar" title="Enviar foto de una sola vista">
+        📷
+        <input id="in-foto" type="file" accept="image/*" hidden>
+      </label>
+      <textarea id="in-texto" rows="1" placeholder="Mensaje" maxlength="4000"></textarea>
+      <button type="submit" class="icono enviar" title="Enviar">➤</button>
+    </form>
+  </section>
+
+  <!-- Visor de foto de una vez -->
+  <div id="visor" class="visor" hidden>
+    <canvas id="lienzo"></canvas>
+    <div class="visor-pie">
+      <span id="cuenta"></span>
+      <button id="btn-cerrar-visor">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
